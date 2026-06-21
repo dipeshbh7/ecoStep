@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Eco Step is a static web app that helps users track sustainable habits, complete challenges, and share eco-friendly actions.">
+    <meta name="theme-color" content="#24745a">
+    <title>Eco Step | Gamified Sustainability Tracker</title>
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" href="./icons/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <nav class="nav container" aria-label="Primary navigation">
+        <a class="brand" href="#home" data-nav="home" aria-label="Eco Step home">
+          <span class="brand-mark" aria-hidden="true">ES</span>
+          <span>Eco Step</span>
+        </a>
+
+        <button class="icon-button nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav-menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <div id="nav-menu" class="nav-menu">
+          <a href="#home" data-nav="home">Home</a>
+          <a href="#dashboard" data-nav="dashboard" data-private>Dashboard</a>
+          <a href="#challenges" data-nav="challenges">Challenges</a>
+          <a href="#rewards" data-nav="rewards">Rewards</a>
+          <a href="#community" data-nav="community">Community</a>
+          <a href="#profile" data-nav="profile" data-private>Profile</a>
+          <button class="nav-action" type="button" data-auth-action="signout">Sign out</button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section id="home" class="page is-active" data-page>
+        <div class="hero">
+          <div class="container hero-grid">
+            <div class="hero-copy">
+              <p class="eyebrow">Sustainability made measurable</p>
+              <h1>Build greener habits one action at a time.</h1>
+              <p class="hero-lede">Eco Step turns everyday sustainable choices into points, challenges, and a community feed that helps people stay accountable.</p>
+              <div class="hero-actions">
+                <button class="button button-primary" type="button" data-route="signup">Create account</button>
+                <button class="button button-secondary" type="button" data-route="signin">Sign in</button>
+              </div>
+            </div>
+            <figure class="hero-media">
+              <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=960&q=80" alt="A bright green landscape with a walking path">
+            </figure>
+          </div>
+        </div>
+
+        <section class="section">
+          <div class="container">
+            <div class="section-heading">
+              <p class="eyebrow">How it works</p>
+              <h2>Small steps, visible progress</h2>
+            </div>
+            <div class="feature-grid">
+              <article class="card">
+                <span class="card-icon" aria-hidden="true">01</span>
+                <h3>Log eco actions</h3>
+                <p>Record habits like walking, recycling, tree planting, and reusable bag use.</p>
+              </article>
+              <article class="card">
+                <span class="card-icon" aria-hidden="true">02</span>
+                <h3>Earn points</h3>
+                <p>Each action adds points and estimated impact so progress feels concrete.</p>
+              </article>
+              <article class="card">
+                <span class="card-icon" aria-hidden="true">03</span>
+                <h3>Join challenges</h3>
+                <p>Weekly and monthly challenges help users turn good intentions into routines.</p>
+              </article>
+              <article class="card">
+                <span class="card-icon" aria-hidden="true">04</span>
+                <h3>Share wins</h3>
+                <p>Community posts let users document local cleanups, repairs, and low-waste ideas.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section id="signup" class="page auth-page" data-page>
+        <div class="auth-card">
+          <h1>Create your Eco Step account</h1>
+          <p>Demo accounts are stored locally in your browser for this prototype.</p>
+          <form id="signup-form" class="form">
+            <label for="signup-name">Full name</label>
+            <input id="signup-name" name="name" autocomplete="name" required minlength="2">
+            <label for="signup-email">Email address</label>
+            <input id="signup-email" name="email" type="email" autocomplete="email" required>
+            <label for="signup-password">Password</label>
+            <input id="signup-password" name="password" type="password" autocomplete="new-password" required minlength="8">
+            <label for="signup-confirm-password">Confirm password</label>
+            <input id="signup-confirm-password" name="confirmPassword" type="password" autocomplete="new-password" required minlength="8">
+            <button class="button button-primary" type="submit">Create account</button>
+          </form>
+          <p class="form-note">Already have an account? <button type="button" class="text-button" data-route="signin">Sign in</button></p>
+        </div>
+      </section>
+
+      <section id="signin" class="page auth-page" data-page>
+        <div class="auth-card">
+          <h1>Welcome back</h1>
+          <p>Use any email and password created in this browser, or create a new demo account.</p>
+          <form id="signin-form" class="form">
+            <label for="signin-email">Email address</label>
+            <input id="signin-email" name="email" type="email" autocomplete="email" required>
+            <label for="signin-password">Password</label>
+            <input id="signin-password" name="password" type="password" autocomplete="current-password" required>
+            <button class="button button-primary" type="submit">Sign in</button>
+          </form>
+          <p class="form-note">New here? <button type="button" class="text-button" data-route="signup">Create an account</button></p>
+        </div>
+      </section>
+
+      <section id="dashboard" class="page section" data-page>
+        <div class="container">
+          <div class="section-heading compact">
+            <p class="eyebrow">Dashboard</p>
+            <h1>Your eco impact</h1>
+          </div>
+          <div class="dashboard-grid">
+            <article class="metric-card">
+              <span>Total points</span>
+              <strong id="points-total">0</strong>
+              <p>Earned from logged habits and community activity.</p>
+            </article>
+            <article class="metric-card">
+              <span>Actions logged</span>
+              <strong id="actions-total">0</strong>
+              <p>Each action builds your weekly sustainability streak.</p>
+            </article>
+            <article class="metric-card">
+              <span>Estimated CO2 saved</span>
+              <strong><span id="co2-total">0</span> kg</strong>
+              <p>A lightweight estimate for demo purposes.</p>
+            </article>
+          </div>
+
+          <div class="workspace-grid">
+            <section class="panel">
+              <h2>Log an action</h2>
+              <form id="action-form" class="form inline-form">
+                <label for="action-type">Action</label>
+                <select id="action-type" name="type" required></select>
+                <label for="action-note">Note</label>
+                <input id="action-note" name="note" maxlength="80" placeholder="Optional context">
+                <button class="button button-primary" type="submit">Add action</button>
+              </form>
+            </section>
+
+            <section class="panel">
+              <h2>Recent activity</h2>
+              <ul id="activity-list" class="activity-list"></ul>
+              <p id="empty-activity" class="empty-state">No actions logged yet.</p>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section id="challenges" class="page section" data-page>
+        <div class="container">
+          <div class="section-heading compact">
+            <p class="eyebrow">Challenges</p>
+            <h1>Pick a goal for the week</h1>
+          </div>
+          <div id="challenge-grid" class="challenge-grid"></div>
+        </div>
+      </section>
+
+      <section id="rewards" class="page section" data-page>
+        <div class="container">
+          <div class="section-heading compact">
+            <p class="eyebrow">Rewards</p>
+            <h1>Redeem progress</h1>
+          </div>
+          <div id="reward-grid" class="reward-grid"></div>
+        </div>
+      </section>
+
+      <section id="community" class="page section" data-page>
+        <div class="container">
+          <div class="section-heading compact">
+            <p class="eyebrow">Community</p>
+            <h1>Share your eco work</h1>
+          </div>
+          <div class="workspace-grid">
+            <section class="panel">
+              <h2>Create a post</h2>
+              <form id="post-form" class="form">
+                <label for="post-title">Title</label>
+                <input id="post-title" name="title" maxlength="80" required placeholder="Community cleanup, repair day, compost win...">
+                <label for="post-description">Description</label>
+                <textarea id="post-description" name="description" rows="4" maxlength="300" placeholder="What did you do and what did you learn?"></textarea>
+                <label for="post-image">Image URL</label>
+                <input id="post-image" name="image" type="url" placeholder="https://example.com/photo.jpg">
+                <button class="button button-primary" type="submit">Publish post</button>
+              </form>
+            </section>
+
+            <section class="panel">
+              <h2>Recent posts</h2>
+              <div id="post-list" class="post-list"></div>
+              <p id="empty-posts" class="empty-state">No posts yet. Share the first one.</p>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section id="profile" class="page section" data-page>
+        <div class="container">
+          <div class="section-heading compact">
+            <p class="eyebrow">Profile</p>
+            <h1>Your account</h1>
+          </div>
+          <div class="profile-card panel">
+            <div class="avatar" id="profile-avatar" aria-hidden="true">E</div>
+            <div>
+              <h2 id="profile-name">Eco Step user</h2>
+              <p id="profile-email">Not signed in</p>
+              <p>Kathmandu, Nepal</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <aside class="assistant-widget" aria-label="Upcycling idea assistant">
+      <button id="assistant-toggle" class="assistant-toggle" type="button" aria-expanded="false" aria-controls="assistant-panel">
+        Ideas
+      </button>
+      <section id="assistant-panel" class="assistant-panel" aria-hidden="true">
+        <header>
+          <h2>Trash to treasure</h2>
+          <button id="assistant-close" class="icon-button" type="button" aria-label="Close assistant">x</button>
+        </header>
+        <div id="assistant-messages" class="assistant-messages" aria-live="polite"></div>
+        <form id="assistant-form" class="assistant-form">
+          <label class="sr-only" for="assistant-input">Item to upcycle</label>
+          <input id="assistant-input" placeholder="Try: glass jar, cardboard, old t-shirt">
+          <button class="button button-primary" type="submit">Ask</button>
+        </form>
+      </section>
+    </aside>
+
+    <div id="toast-region" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <strong>Eco Step</strong>
+          <p>A static prototype for tracking and sharing sustainable habits.</p>
+        </div>
+        <p>Built for a hackathon, cleaned up for maintainable open-source presentation.</p>
+      </div>
+    </footer>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
